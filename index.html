@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Couple Chat Platform 💕</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; padding: 12px;
+        }
+        .card {
+            width: 100%; max-width: 410px; background: #fff; border-radius: 24px;
+            padding: 25px 22px; box-shadow: 0 15px 35px rgba(0,0,0,.15); text-align: center;
+        }
+        .logo { font-size: 42px; margin-bottom: 5px; }
+        h2 { color: #ff4b6e; font-size: 21px; margin-bottom: 5px; }
+        .subtitle { color: #666; font-size: 12.5px; margin-bottom: 18px; }
+        .tabs { display: flex; background: #ffeef2; border-radius: 14px; padding: 4px; margin-bottom: 18px; }
+        .tab-btn {
+            flex: 1; padding: 9px; border: none; background: transparent; border-radius: 11px;
+            font-size: 13px; font-weight: bold; color: #ff4b6e; cursor: pointer; transition: .2s;
+        }
+        .tab-btn.active { background: #ff4b6e; color: #fff; box-shadow: 0 2px 8px rgba(255,75,110,.3); }
+        .input-group { margin-bottom: 13px; text-align: left; }
+        .input-group label { display: block; font-size: 12px; color: #444; margin-bottom: 4px; font-weight: 600; }
+        .input-group input {
+            width: 100%; padding: 11px 14px; border: 1.5px solid #ffd6e0;
+            border-radius: 13px; font-size: 14px; outline: none;
+        }
+        .input-group input:focus { border-color: #ff4b6e; }
+        .primary-btn {
+            width: 100%; background: linear-gradient(90deg,#ff4b6e,#ff758c); color: #fff;
+            border: none; padding: 12px; border-radius: 14px; font-size: 15px;
+            font-weight: bold; cursor: pointer; margin-top: 5px;
+            box-shadow: 0 5px 15px rgba(255,75,110,.25);
+        }
+        .error-text { color: #d90429; font-size: 12px; margin-top: 10px; display: none; }
+        .mode-note { margin-top: 12px; font-size: 11px; color: #777; background: #fff5f7; padding: 8px 10px; border-radius: 12px; }
+
+        .chat-container {
+            display: none; width: 100%; max-width: 430px; height: 88vh; background: #fff;
+            border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,.2);
+            flex-direction: column; overflow: hidden;
+        }
+        .chat-header {
+            background: linear-gradient(90deg,#ff4b6e,#ff758c); color: #fff;
+            padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .room-info h3 { font-size: 15px; }
+        .room-info span { font-size: 11px; opacity: .92; }
+        .header-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+        .badge-btn {
+            background: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.8);
+            color: #fff; padding: 5px 8px; border-radius: 10px; font-size: 11px; cursor: pointer;
+        }
+        .chat-box {
+            flex: 1; padding: 14px; overflow-y: auto; background: #fff5f7;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .notice { text-align: center; font-size: 11px; color: #777; background: #ffe3e8; padding: 6px 10px; border-radius: 10px; align-self: center; }
+        .message { max-width: 78%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.4; word-wrap: break-word; }
+        .sent { background: #ff4b6e; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .received { background: #fff; color: #333; align-self: flex-start; border: 1px solid #ffd6e0; border-bottom-left-radius: 4px; }
+        .sender-label { display: block; opacity: .8; font-size: 10px; margin-bottom: 2px; }
+        .time { display: block; font-size: 10px; margin-top: 4px; opacity: .75; text-align: right; }
+        .quick-bar { display: flex; gap: 7px; padding: 8px 12px; background: #ffeef2; overflow-x: auto; }
+        .q-btn { background: #fff; border: 1px solid #ffc2d1; color: #ff4b6e; padding: 5px 11px; border-radius: 18px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+        .chat-input { display: flex; padding: 10px 12px; background: #fff; border-top: 1px solid #f0f0f0; gap: 8px; }
+        .chat-input input { flex: 1; border: 1px solid #ffd6e0; border-radius: 22px; padding: 10px 14px; outline: none; font-size: 14px; }
+        .send-btn { background: #ff4b6e; color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+    </style>
+</head>
+<body>
+<div class="card" id="authCard">
+    <div class="logo">💑🔐</div>
+    <h2>Couple Secret Room</h2>
+    <p class="subtitle">Create your own private room with a password and chat privately</p>
+    <div class="tabs">
+        <button class="tab-btn active" id="tabCreate" onclick="switchTab('create')">Create New Room</button>
+        <button class="tab-btn" id="tabJoin" onclick="switchTab('join')">Join Room</button>
+    </div>
+    <div class="input-group"><label>Your Name</label><input type="text" id="userNameInput" maxlength="30" placeholder="e.g., Alex or Taylor"></div>
+    <div class="input-group"><label>Secret Room ID (Enter a unique name)</label><input type="text" id="roomIdInput" maxlength="40" placeholder="e.g., LoveBird2026"></div>
+    <div class="input-group"><label>Secret Room Password (min. 4 characters)</label><input type="password" id="roomPassInput" placeholder="Enter your secret password"></div>
+    <button class="primary-btn" id="actionBtn" onclick="handleRoomAction()">Create & Enter Room 💌</button>
+    <div class="error-text" id="errorText"></div>
+    <div class="mode-note" id="modeNote">💾 Local demo mode — messages sync across tabs on this browser.</div>
+</div>
+
+<div class="chat-container" id="chatScreen">
+    <div class="chat-header">
+        <div class="room-info"><h3 id="headerRoomName">Room</h3><span id="headerUserName">● Private room</span></div>
+        <div class="header-actions">
+            <button class="badge-btn" onclick="shareRoom()">Share 🔗</button>
+            <button class="badge-btn" onclick="deleteCurrentRoom()">Delete 🗑️</button>
+            <button class="badge-btn" onclick="exitRoom()">Exit 🚪</button>
+        </div>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="quick-bar">
+        <button class="q-btn" onclick="sendQuick('I Love You sweetheart ❤️')">❤️ I Love You</button>
+        <button class="q-btn" onclick="sendQuick('Missing you so much 🥺')">🥺 Miss You</button>
+        <button class="q-btn" onclick="sendAtoZ()">🔤 A-Z Game</button>
+        <button class="q-btn" onclick="sendQuick('Sending a sweet hug 🤗')">🤗 Hug</button>
+    </div>
+    <div class="chat-input"><input type="text" id="messageInput" maxlength="500" placeholder="Write what's on your mind..." onkeypress="handleEnter(event)"><button class="send-btn" onclick="sendMessage()">➤</button></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
